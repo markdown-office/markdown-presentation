@@ -4,13 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-19
 
 ### Changed
 
 - Presentation accepts both the 0.4 and 0.5 series of `commonmark-generic-directives`.
-  With 0.5, inline directives require brackets. Presentation text styles
-  require a nonempty label, as in `:style[brand]{color=FF0000}`.
+  With 0.5, inline directives require brackets. A bare name such as `:brand`
+  or `:brand{bold}` renders as ordinary text and bypasses style validation.
+  To apply a text style, supply a nonempty label, as in `:style[brand]{color=FF0000}`.
   Leaf and container directives keep their syntax.
 - The minimum versions are now CommonMark 2.10.15 and Symfony YAML 7.4.27 or 8.2.2
   on their respective release lines. The OOXML checks use Open XML SDK 3.5.1.
@@ -2985,6 +2986,7 @@ slide begins and which theme a deck means, and renders the deck to a `.pptx`.
   tag. A floating branch reference would let a deck's bytes change with no commit
   here, and the library's releases trail its `master`.
 
+[0.6.0]: https://github.com/markdown-office/markdown-presentation/releases/tag/v0.6.0
 [0.5.1]: https://github.com/markdown-office/markdown-presentation/releases/tag/v0.5.1
 [0.5.0]: https://github.com/markdown-office/markdown-presentation/releases/tag/v0.5.0
 [0.4.0]: https://github.com/markdown-office/markdown-presentation/releases/tag/v0.4.0
