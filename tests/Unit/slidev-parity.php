@@ -33,6 +33,13 @@ foreach (json_decode(
     true,
     flags: JSON_THROW_ON_ERROR,
 ) as $divergence) {
+    // Symfony YAML 8.2 gives a more specific diagnostic for an unterminated quote.
+    if (isset($divergence['portWithYaml82'])
+        && version_compare(Composer\InstalledVersions::getVersion('symfony/yaml'), '8.2.0', '>=')
+    ) {
+        $divergence['port'] = $divergence['portWithYaml82'];
+    }
+
     $divergences[$divergence['name']] = $divergence;
 }
 

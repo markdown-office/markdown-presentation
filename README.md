@@ -644,8 +644,14 @@ than reaching the slide:
 Every one of them names what would have worked instead, so a mistake in a theme's
 `textStyles:` section is never rendered as silence.
 
-A name the theme does not have is refused when the deck is read, and the message names the
-styles the theme does have:
+**When upgrading to `commonmark-generic-directives` 0.5**, check older decks for
+bracketless names such as `:brand` or `:brand{bold}`. Version 0.4 treated them as
+directives and could reject the deck. Version 0.5 prints them as ordinary text.
+To style a word, include it in the brackets, as in `:brand[Corp]{bold}`.
+An empty label such as `:brand[]` is invalid for a text style.
+
+Both versions reject a style such as `:brand[Corp]` when the theme has no `brand`
+style. The error lists the styles the theme provides.
 
 ```php
 use MarkdownPresentation\Document\DeckParser;

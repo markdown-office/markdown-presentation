@@ -14,9 +14,6 @@ use MarkdownPresentation\Exception\MalformedTheme;
  * and a `false` in a renderer. {@see Style} carries neither word, and because it never sees a
  * file it holds none of the bounds below either — a style built in code is the caller's own
  * business, where a style written in one is a mistake somebody can be told about.
- *
- * @phpstan-type Numbers array{body: int, title: int, cover: int, section: int, headings: non-empty-list<int>, leading: float}
- * @phpstan-type Rhythm array{margin: int, gutter: int, block: int, rule: int}
  */
 final class StyleMapping
 {
@@ -110,9 +107,11 @@ final class StyleMapping
      * the whole of what a theme may say — which is what makes two written themes comparable
      * and {@see self::read()} of a written style the style it was written from.
      *
-     * @return array<string, int|float|list<int>|string>
-     *
-     * @phpstan-return array<string, mixed>&array{Numbers, Rhythm, 'heading-weight': string, 'heading-ink': string}
+     * @return array{
+     *     margin: int, gutter: int, block: int, rule: int,
+     *     body: int, title: int, cover: int, section: int, headings: non-empty-list<int>, leading: float,
+     *     'heading-weight': 'regular'|'bold', 'heading-ink': 'ink'|'accent'
+     * }
      */
     public static function write(Style $style): array
     {

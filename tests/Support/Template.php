@@ -59,8 +59,6 @@ final class Template
      * @param bool $layoutHasMaster Whether a layout's relationships name a master. It is there
      *        so a template whose layouts inherit from nothing can be built; PowerPoint itself
      *        requires exactly one.
-     *
-     * @phpstan-import-type Shape from self
      */
     public static function write(
         string $path,
@@ -157,8 +155,6 @@ final class Template
      * that is not one, and a placeholder that states no position of its own.
      *
      * @param list<Shape> $shapes
-     *
-     * @phpstan-import-type Shape from self
      */
     private static function shapes(array $shapes): string
     {
@@ -204,8 +200,6 @@ final class Template
      * a shape has been dragged off the page and left there.
      *
      * @param Shape $shape
-     *
-     * @phpstan-import-type Shape from self
      */
     private static function transform(array $shape): string
     {
