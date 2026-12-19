@@ -34,7 +34,12 @@ if ($phar === false || hash('sha256', $phar) !== $sha256) {
     exit(1);
 }
 
-file_put_contents($target, $phar);
+if (file_put_contents($target, $phar) !== strlen($phar)) {
+    fwrite(STDERR, sprintf("Could not write PHPStan to %s.\n", $target));
+
+    exit(1);
+}
+
 chmod($target, 0o755);
 
 printf("PHPStan %s written to %s.\n", $version, $target);
