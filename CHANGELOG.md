@@ -9,7 +9,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - Presentation accepts both the 0.4 and 0.5 series of `commonmark-generic-directives`.
-  With 0.5, inline directives need brackets, including `:icon[]{size=2}` for an empty label.
+  With 0.5, inline directives require brackets. Presentation text styles
+  require a nonempty label, as in `:style[brand]{color=FF0000}`.
   Leaf and container directives keep their syntax.
 - The minimum versions are now CommonMark 2.10.15 and Symfony YAML 7.4.27 or 8.2.2
   on their respective release lines. The OOXML checks use Open XML SDK 3.5.1.
