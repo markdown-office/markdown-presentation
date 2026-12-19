@@ -18,6 +18,9 @@
   "why": "Slidev keeps parsing invalid YAML and takes what it can. A deck author gets an error naming the slide instead, because a silently half-read block is how a deck comes out with the wrong title and nobody knows why.",
   "port": {
    "error": "The frontmatter of slide 1 is not valid YAML: Malformed inline YAML string at line 2."
+  },
+  "portWithYaml82": {
+   "error": "The frontmatter of slide 1 is not valid YAML: Unterminated quoted string. If it spans multiple lines, its continuation lines must be indented at least as deeply as where it starts at line 2."
   }
  },
  {

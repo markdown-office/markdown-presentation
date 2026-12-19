@@ -25,15 +25,15 @@
         "ext-dom": "*",
         "ext-gd": "*",
         "ext-zip": "*",
-        "league/commonmark": "^2.10",
-        "markdown-office/commonmark-generic-directives": "^0.4.0",
+        "league/commonmark": "^2.10.15",
+        "markdown-office/commonmark-generic-directives": "^0.4.0 || ^0.5.0",
         "phpoffice/phppresentation": "~1.2.0",
         "php": "^8.2",
-        "symfony/yaml": "^7.2 || ^8.0"
+        "symfony/yaml": "^7.4.27 || ^8.2.2"
     },
     "require-dev": {
         "ext-simplexml": "*",
-        "pestphp/pest": "^3.0 || ^4.0 || ^5.0"
+        "pestphp/pest": "^3.8.7 || ^4.7.8 || ^5.4.0"
     },
     "extra": {
         "patches": {
