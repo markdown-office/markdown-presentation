@@ -224,6 +224,19 @@ it('refuses a style the theme does not have, and names the styles it has', funct
         ->toThrow(UnknownTextStyle::class, 'The styles are: brand, muted.');
 });
 
+it('checks only names the installed parser recognises as styles', function (string $word) {
+    [$deck, $directory] = wordmark("brand:\n  color: accent1\n", $word);
+
+    $version = Composer\InstalledVersions::getVersion('markdown-office/commonmark-generic-directives');
+    if (version_compare($version, '0.5.0', '<')) {
+        expect(fn () => styledDeck($deck, $directory))->toThrow(UnknownTextStyle::class);
+
+        return;
+    }
+
+    expect(styledDeck($deck, $directory)->part('ppt/slides/slide1.xml'))->toContain($word);
+})->with([':nope', ':nope{bold}']);
+
 it('draws a style the theme spells with a capital letter, whichever case the deck writes it in', function () {
     // A style's name is a word to a reader, and `:Brand[Corp]` and `:brand[Corp]` are
     // the same word written twice — the directives package folds the names of the
